@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Love Letter 💌</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fdfdfd;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .image-box {
+      position: relative;
+      width: 600px;
+      height: 600px;
+      margin: auto;
+      perspective: 2000px;
+    }
+
+    /* OPEN LETTER IMAGE */
+
+    #letter {
+      position: absolute;
+      width: 100%;
+      left: 0;
+      top: 0;
+
+      opacity: 0;
+      transform:
+        translateY(60px) scale(0.95);
+
+      transition:
+        transform 1.4s ease,
+        opacity 1s ease;
+
+      z-index: 1;
+    }
+
+    /* COVER IMAGE */
+
+    #cover {
+      position: absolute;
+      width: 100%;
+      left: 0;
+      top: 0;
+
+      z-index: 2;
+
+      transition:
+        transform 1.4s cubic-bezier(.77, 0, .18, 1),
+        opacity 1s ease;
+    }
+
+    /* BUTTON */
+
+    button {
+      margin-top: 40px;
+      padding: 16px 42px;
+      border: none;
+      border-radius: 50px;
+      background: #222;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: black;
+    }
+
+    .message {
+      margin-top: 22px;
+      color: #555;
+      font-size: 16px;
+      opacity: 0;
+      transition: 1s;
+    }
+
+    .message.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="image-box">
+
+      <!-- OPEN LETTER IMAGE -->
+      <img id="letter" src="./assets/opencover.png">
+
+      <!-- COVER IMAGE -->
+      <img id="cover" src="./assets/cuteletter.png">
+
+    </div>
+
+    <button onclick="openLetter()">
+      Open Message 💌
+    </button>
+
+    <div class="message" id="msg">
+      Four years down, forever to go ❤️
+    </div>
+
+  </div>
+
+  <script>
+
+    let opened = false;
+
+    function openLetter() {
+
+      if (opened) return;
+
+      opened = true;
+
+      const cover = document.getElementById("cover");
+      const letter = document.getElementById("letter");
+
+      /* COVER MOVES LIKE OPENING */
+
+      cover.style.transform =
+        "translateY(-120px) rotate(-6deg) scale(0.92)";
+
+      cover.style.opacity = "0";
+
+      /* LETTER COMES OUT */
+
+      setTimeout(() => {
+
+        letter.style.opacity = "1";
+
+        letter.style.transform =
+          "translateY(0px) scale(1)";
+
+      }, 250);
+
+      document.getElementById("msg")
+        .classList.add("show");
+    }
+
+  </script>
+
+</body>
+
+</html>

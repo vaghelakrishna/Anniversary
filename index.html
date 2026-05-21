@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Anniversary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating Hearts Container */
+    .heart-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .floating-heart {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.6);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) scale(0) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-10vh) scale(1) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Anniversary Header Text */
+    .header-text {
+      position: absolute;
+      top: 25px;
+      left: 35px;
+      color: #fff;
+      font-family: 'Caveat', cursive;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+      z-index: 10;
+    }
+
+    /* Main Container Layout */
+    .container {
+      display: flex;
+      width: 95%;
+      max-width: 950px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      z-index: 5;
+    }
+
+    /* ================= LEFT SIDE: PHOTO & STICKERS ================= */
+    .polaroid-wrapper {
+      position: relative;
+      transform: rotate(-4deg);
+      margin-left: 20px;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* .polaroid-wrapper:hover {
+      transform: rotate(0deg) scale(1.03);
+    } */
+
+    .polaroid {
+      background: white;
+      padding: 16px 16px 45px 16px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      border-radius: 2px;
+      text-align: center;
+      width: 325px;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 275px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid .caption {
+      margin-top: 20px;
+      color: #ff6584;
+      font-family: 'Caveat', cursive;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .bow-sticker {
+      position: absolute;
+      top: -28px;
+      right: -45px;
+      width: 130px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .teddy-sticker {
+      position: absolute;
+      bottom: -55px;
+      left: -180px;
+      width: 300px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* ================= RIGHT SIDE: PASSCODE INTERFACE ================= */
+    .passcode-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: white;
+      margin-right: 40px;
+    }
+
+    .passcode-title {
+      font-size: 1.7rem;
+      margin-bottom: 22px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .code-display {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .code-box {
+      width: 48px;
+      height: 48px;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.4rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .code-box.filled {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: #fff;
+      transform: scale(1.08);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px 20px;
+      margin-bottom: 30px;
+    }
+
+    .key {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      border: none;
+      color: #ff6584;
+      font-size: 1.5rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.1s ease, background 0.2s ease, box-shadow 0.2s;
+      user-select: none;
+    }
+
+    .key:hover {
+      background: #ffffff;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .key:active {
+      transform: scale(0.9);
+    }
+
+    .key.backspace {
+      font-size: 1.2rem;
+    }
+
+    .btn-next {
+      background: rgba(255, 255, 255, 0.95);
+      color: #ff6584;
+      border: none;
+      padding: 14px 75px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    }
+
+    .btn-next:hover {
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-next:active {
+      transform: scale(0.96);
+    }
+
+    /* ================= CUSTOM ALERTS MODAL ================= */
+    .custom-alert {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .custom-alert.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .alert-box {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 420px;
+      width: 85%;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      transform: scale(0.7);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .custom-alert.active .alert-box {
+      transform: scale(1);
+    }
+
+    /* Image format handling style */
+    .alert-img {
+      max-width: 160px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 15px auto;
+      display: none;
+      border-radius: 10px;
+    }
+
+    /* Video element style inside popup */
+    .alert-video {
+      max-width: 220px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 15px auto;
+      display: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .show-media {
+      display: block !important;
+    }
+
+    .alert-text {
+      color: #333;
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .alert-btn {
+      background: #ff6584;
+      color: white;
+      border: none;
+      padding: 12px 45px;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .alert-btn:hover {
+      background: #ff476c;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        overflow-y: auto;
+        padding: 40px 0;
+      }
+
+      .header-text {
+        position: relative;
+        top: 0;
+        left: 0;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      .container {
+        flex-direction: column;
+        gap: 60px;
+        justify-content: center;
+      }
+
+      .passcode-container {
+        margin-right: 0;
+      }
+
+      .polaroid-wrapper {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="heart-container" id="heartContainer"></div>
+  <!-- <div class="header-text">Happy Anniversary ♥</div> -->
+
+  <div class="container">
+    <div class="polaroid-wrapper">
+      <img src="/assets/box.png" class="bow-sticker" alt="Pink Bow">
+
+      <div class="polaroid">
+        <img src="/assets/couple.png" alt="Our Anniversary Photo">
+        <div class="caption">You mean the world to me ♥</div>
+      </div>
+
+      <img src="/assets/teddy.png" class="teddy-sticker" alt="Teddy Bear">
+    </div>
+
+    <div class="passcode-container">
+      <div class="passcode-title">Enter a passcode</div>
+
+      <div class="code-display">
+        <div class="code-box" id="box-0"></div>
+        <div class="code-box" id="box-1"></div>
+        <div class="code-box" id="box-2"></div>
+        <div class="code-box" id="box-3"></div>
+      </div>
+
+      <div class="keypad">
+        <button class="key" onclick="pressKey('1')">1</button>
+        <button class="key" onclick="pressKey('2')">2</button>
+        <button class="key" onclick="pressKey('3')">3</button>
+        <button class="key" onclick="pressKey('4')">4</button>
+        <button class="key" onclick="pressKey('5')">5</button>
+        <button class="key" onclick="pressKey('6')">6</button>
+        <button class="key" onclick="pressKey('7')">7</button>
+        <button class="key" onclick="pressKey('8')">8</button>
+        <button class="key" onclick="pressKey('9')">9</button>
+        <button class="key" onclick="pressKey('*')">*</button>
+        <button class="key" onclick="pressKey('0')">0</button>
+        <button class="key backspace" onclick="clearLast()">⌫</button>
+      </div>
+
+      <button class="btn-next" onclick="checkCode()">NEXT</button>
+    </div>
+  </div>
+
+  <div class="custom-alert" id="customAlert">
+    <div class="alert-box">
+      <img src="" class="alert-img" id="alertImg" alt="Success">
+
+      <video class="alert-video" id="alertVideo" loop playsinline>
+        <source src="" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="alert-text" id="alertText">Status Message</div>
+      <button class="alert-btn" onclick="closeAlert()">OK</button>
+    </div>
+  </div>
+
+  <script>
+    const SECRET_CODE = "2105";
+    let enteredCode = "";
+    let isSuccess = false;
+
+    // Background floating hearts logic
+    function createHeart() {
+      const container = document.getElementById('heartContainer');
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+
+      const heartsList = ['♥', '💖', '🌸', '💕'];
+      heart.innerText = heartsList[Math.floor(Math.random() * heartsList.length)];
+
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 15 + 12 + 'px';
+      heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+
+      container.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+    setInterval(createHeart, 400);
+
+    function pressKey(num) {
+      if (enteredCode.length < 4) {
+        enteredCode += num;
+        updateView();
+      }
+    }
+
+    function clearLast() {
+      if (enteredCode.length > 0) {
+        enteredCode = enteredCode.slice(0, -1);
+        updateView();
+      }
+    }
+
+    function updateView() {
+      for (let i = 0; i < 4; i++) {
+        const box = document.getElementById(`box-${i}`);
+        if (enteredCode[i]) {
+          box.innerText = enteredCode[i];
+          box.classList.add('filled');
+        } else {
+          box.innerText = "";
+          box.classList.remove('filled');
+        }
+      }
+    }
+
+    // Dynamic Popup control logic for Images vs MP4 videos
+    function showPopup(mediaPath, messageText, successFlag, isVideo = false) {
+      const imgTag = document.getElementById('alertImg');
+      const videoTag = document.getElementById('alertVideo');
+
+      document.getElementById('alertText').innerHTML = messageText;
+
+      if (isVideo) {
+        imgTag.classList.remove('show-media');
+
+        // Video source dynamically change and load
+        videoTag.src = mediaPath;
+        videoTag.classList.add('show-media');
+        videoTag.load();
+
+        // Browsers require user interaction or muted configuration to autoplay
+        videoTag.muted = true; // Auto-play block na ho isliye muted kiya hai, sound ke liye false kar sakte ho
+        videoTag.play();
+      } else {
+        videoTag.pause();
+        videoTag.classList.remove('show-media');
+
+        imgTag.src = mediaPath;
+        imgTag.classList.add('show-media');
+      }
+
+      document.getElementById('customAlert').classList.add('active');
+      isSuccess = successFlag;
+    }
+
+    function closeAlert() {
+      // Close popup and pause active video playbacks
+      document.getElementById('alertVideo').networkState !== 0 && document.getElementById('alertVideo').pause();
+      document.getElementById('customAlert').classList.remove('active');
+
+      if (isSuccess) {
+        // window.location.href = "love_letter.html"; 
+      } else {
+        enteredCode = "";
+        updateView();
+      }
+    }
+
+    function checkCode() {
+      if (enteredCode === SECRET_CODE) {
+        // Open success page
+        window.location.href = "camera.html";
+      } else {
+        // WRONG PASSWORD: MP4 Video Playback trigger
+        // Yahan path ko apna video file name "/assets/crying.mp4" de dein
+        showPopup("/assets/crying.mp4", "You don't know our special date? <br><span style='color: #ff476c; font-size: 1.4rem;'>🥺😭</span>", false, true);
+      }
+    }
+  </script>
+</body>
+
+</html>

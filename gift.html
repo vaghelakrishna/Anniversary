@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Gifts For You 💖</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+
+      min-height: 100vh;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      overflow: hidden;
+
+      font-family: 'Poppins', sans-serif;
+
+      background:
+        linear-gradient(135deg,
+          #ff1e1e,
+          #ff3d3d,
+          #ff5555);
+    }
+
+    /* MAIN */
+
+    .container {
+
+      text-align: center;
+    }
+
+    /* TITLE */
+
+    .title {
+
+      color: white;
+
+      font-size: 52px;
+      font-weight: 600;
+
+      padding-top: 90px;
+
+
+      text-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* GIFTS */
+
+    .gifts {
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      gap: 90px;
+    }
+
+    /* ITEM */
+
+    .item {
+
+      position: relative;
+
+      cursor: pointer;
+
+      transition: 0.4s;
+
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .item:nth-child(2) {
+
+      animation-delay: 1s;
+    }
+
+    .item:nth-child(3) {
+
+      animation-delay: 2s;
+    }
+
+    .item:hover {
+
+      transform:
+        translateY(-12px) scale(1.08);
+    }
+
+    /* IMAGES */
+
+    .item img {
+
+      width: 400px;
+
+      object-fit: contain;
+
+      filter:
+        drop-shadow(0 12px 20px rgba(0, 0, 0, 0.2));
+
+      transition: 0.4s;
+    }
+
+    .item:hover img {
+
+      transform: rotate(-6deg);
+    }
+
+    /* MUSIC ICON */
+
+    .music {
+
+      font-size: 120px;
+
+      color: black;
+
+      text-shadow:
+        0 8px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    /* LABEL */
+
+    .label {
+
+      margin-top: 18px;
+
+      color: white;
+
+      font-size: 22px;
+      font-weight: 500;
+
+      opacity: 0.9;
+    }
+
+    /* FLOAT */
+
+    @keyframes float {
+
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+
+    }
+
+    /* MODAL */
+
+    .modal {
+
+      position: fixed;
+
+      inset: 0;
+
+      background:
+        rgba(0, 0, 0, 0.6);
+
+      display: none;
+
+      justify-content: center;
+      align-items: center;
+
+      z-index: 999;
+    }
+
+    .modal-content {
+
+      width: 600px;
+
+      background: white;
+
+      border-radius: 35px;
+
+      padding: 40px;
+
+      text-align: center;
+
+      animation: popup 0.4s ease;
+    }
+
+    @keyframes popup {
+
+      from {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+    }
+
+    .modal-content h2 {
+
+      color: #ff3d6d;
+
+      margin-bottom: 20px;
+
+      font-size: 42px;
+    }
+
+    .modal-content p {
+
+      color: #666;
+
+      line-height: 1.8;
+
+      font-size: 18px;
+    }
+
+    /* MEMORY IMAGES */
+
+    .memory-gallery {
+
+      display: flex;
+      gap: 15px;
+
+      justify-content: center;
+
+      flex-wrap: wrap;
+    }
+
+    .memory-gallery img {
+
+      width: 150px;
+      height: 200px;
+
+      object-fit: cover;
+
+      border-radius: 20px;
+
+      transition: 0.3s;
+
+      box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .memory-gallery img:hover {
+
+      transform:
+        scale(1.05) rotate(-2deg);
+    }
+
+    /* CLOSE */
+
+    .close-btn {
+
+      margin-top: 30px;
+
+      padding: 15px 40px;
+
+      border: none;
+
+      border-radius: 50px;
+
+      background: #ff3d6d;
+
+      color: white;
+
+      font-size: 18px;
+
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1 class="title">
+      Gifts for you
+    </h1>
+
+    <div class="gifts">
+
+      <!-- LETTER -->
+
+<!-- LETTER IMAGE -->
+
+<!-- LETTER -->
+<div class="item" onclick="window.location.href='letter.html'">
+
+  <img src="./assets/letter.png" alt="Letter">
+
+</div>
+
+<!-- CAMERA -->
+<div class="item" onclick="window.location.href='memory.html'">
+
+  <img src="./assets/camera.png">
+
+</div>
+
+<!-- MUSIC -->
+<div class="item" onclick="window.location.href='flower.html'">
+
+  <img src="./assets/flower.png">
+
+</div>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL -->
+
+  <div class="modal" id="modal">
+
+    <div class="modal-content">
+
+      <div id="modalBody"></div>
+
+      <button class="close-btn" onclick="closeModal()">
+        close 💖
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const modal = document.getElementById("modal");
+
+    const modalBody = document.getElementById("modalBody");
+
+    function openGift(type) {
+
+      modal.style.display = "flex";
+
+      /* LETTER */
+
+      if (type === "letter") {
+
+        modalBody.innerHTML = `
+
+      <h2>A Letter For You 💌</h2>
+
+      <p>
+      Thank you for loving me in the softest way possible.
+      Every moment with you feels warm and beautiful 💖
+      </p>
+
+    `;
+
+      }
+
+      /* MEMORY */
+
+      if (type === "memory") {
+
+        modalBody.innerHTML = `
+
+      <h2>Our Memories 📸</h2>
+
+      <div class="memory-gallery">
+
+        <!-- CHANGE THESE -->
+
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+
+      </div>
+
+    `;
+
+      }
+
+      /* MUSIC */
+
+      if (type === "music") {
+
+        modalBody.innerHTML = `
+
+      <h2>Our Song 🎵</h2>
+
+      <p>
+      Every time this song plays,
+      it reminds me of you 💖
+      </p>
+
+      <!-- CHANGE SONG -->
+
+      <audio controls autoplay style="width:100%; margin-top:20px;">
+
+        <source src="song.mp3" type="audio/mp3">
+
+      </audio>
+
+    `;
+
+      }
+
+    }
+
+    function closeModal() {
+
+      modal.style.display = "none";
+
+    }
+
+  </script>
+
+</body>
+
+</html>

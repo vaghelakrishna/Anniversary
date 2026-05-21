@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Scratch Memories ♡</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@300;400;500&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+
+      min-height: 100vh;
+
+      padding: 70px 20px;
+
+      background:
+        linear-gradient(135deg,
+          #fff4f7,
+          #ffe7ef,
+          #fffdf9);
+
+      font-family: 'Poppins', sans-serif;
+
+      overflow-x: hidden;
+
+      position: relative;
+    }
+
+    /* GLOW */
+
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .35;
+      z-index: 0;
+    }
+
+    .blob1 {
+      width: 320px;
+      height: 320px;
+      background: #ffd5e6;
+      top: -100px;
+      left: -60px;
+    }
+
+    .blob2 {
+      width: 260px;
+      height: 260px;
+      background: #fff1c0;
+      bottom: -80px;
+      right: -40px;
+    }
+
+    /* FLOATING STICKERS */
+
+    .floating-stickers {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .page-sticker {
+
+      position: absolute;
+
+      object-fit: contain;
+
+      opacity: .95;
+
+      filter:
+        drop-shadow(0 8px 15px rgba(0, 0, 0, .08));
+
+      animation:
+        floaty 6s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+
+      0% {
+        transform:
+          translateY(0px);
+      }
+
+      50% {
+        transform:
+          translateY(-12px);
+      }
+
+      100% {
+        transform:
+          translateY(0px);
+      }
+
+    }
+
+    /* TITLE */
+
+    .title {
+      text-align: center;
+      margin-bottom: 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .title h1 {
+
+      font-size:
+        clamp(52px, 8vw, 110px);
+
+      font-family: 'Caveat', cursive;
+
+      color: #7c5d68;
+
+      line-height: 1;
+    }
+
+    .title p {
+
+      margin-top: 10px;
+
+      color: #9c7e87;
+
+      font-size: 15px;
+    }
+
+    /* GRID */
+
+    .gallery {
+
+      width: min(1300px, 100%);
+
+      margin: auto;
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(auto-fit, minmax(350px, 1fr));
+
+      gap: 38px;
+
+      position: relative;
+      z-index: 2;
+    }
+
+    /* CARD */
+
+    .memory-card {
+
+      background:
+        rgba(255, 255, 255, .5);
+
+      backdrop-filter: blur(12px);
+
+      border-radius: 36px;
+
+      padding: 18px;
+
+      box-shadow:
+        0 20px 40px rgba(0, 0, 0, .07);
+
+      transition: .4s;
+    }
+
+    .memory-card:hover {
+
+      transform:
+        translateY(-8px) rotate(-1deg);
+
+    }
+
+    .memory-wrap {
+
+      position: relative;
+
+      width: 100%;
+      height: 400px;
+
+      overflow: hidden;
+
+      border-radius: 26px;
+
+      background: white;
+    }
+
+    /* PHOTO */
+
+    .memory-img {
+
+      position: absolute;
+      inset: 0;
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+    }
+
+    /* SCRATCH */
+
+    canvas {
+
+      position: absolute;
+      inset: 0;
+
+      width: 100%;
+      height: 100%;
+
+      z-index: 5;
+    }
+
+    /* TEXT */
+
+    .caption {
+
+      margin-top: 18px;
+
+      text-align: center;
+    }
+
+    .caption h2 {
+
+      font-family: 'Caveat', cursive;
+
+      font-size: 38px;
+
+      color: #7c5f69;
+    }
+
+    .caption p {
+
+      margin-top: 6px;
+
+      color: #94777f;
+
+      font-size: 14px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:700px) {
+
+      body {
+        padding: 50px 16px;
+      }
+
+      .gallery {
+        gap: 28px;
+      }
+
+      .memory-wrap {
+        height: 420px;
+      }
+
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- FLOATING STICKERS -->
+
+  <div class="floating-stickers"></div>
+
+  <!-- BLOBS -->
+
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+
+  <!-- TITLE -->
+
+  <div class="title">
+
+    <h1>
+      scratch memories ♡
+    </h1>
+
+    <p>
+      reveal little moments hidden under flowers
+    </p>
+
+  </div>
+
+  <!-- GALLERY -->
+
+  <div class="gallery">
+
+    <!-- CARD 1 -->
+
+    <div class="memory-card">
+
+      <div class="memory-wrap">
+
+        <img src="./assets/couple1.png" class="memory-img">
+
+        <canvas class="scratch"></canvas>
+
+      </div>
+
+      <div class="caption">
+
+        <h2>
+          first coffee ☕
+        </h2>
+
+        <p>
+          scratch flowers to reveal
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- CARD 2 -->
+
+    <div class="memory-card">
+
+      <div class="memory-wrap">
+
+        <img src="./assets/couple2.png" class="memory-img">
+
+        <canvas class="scratch"></canvas>
+
+      </div>
+
+      <div class="caption">
+
+        <h2>
+          little smiles 🌸
+        </h2>
+
+        <p>
+          hidden under petals
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- CARD 3 -->
+
+    <div class="memory-card">
+
+      <div class="memory-wrap">
+
+        <img src="./assets/couple3.png"
+          class="memory-img">
+
+        <canvas class="scratch"></canvas>
+
+      </div>
+
+      <div class="caption">
+
+        <h2>
+          forever memory 💌
+        </h2>
+
+        <p>
+          uncover the photo
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    /* PAGE STICKERS */
+
+    const stickerBox =
+      document.querySelector(
+        ".floating-stickers"
+      );
+
+    const pageStickers = [
+
+      "./assets/flower/kiss.png",
+      "./assets/flower/loveyou.png",
+      "./assets/flower/cat.png",
+      "./assets/flower/cat1.png",
+      "./assets/flower/loveyou.png",
+      "./assets/flower/heart.png",
+      "./assets/flower/f2.png",
+      "./assets/teddy.png",
+      "./assets/flower/flower.png",
+    ];
+
+    for (let i = 0; i < 30; i++) {
+
+      const img =
+        document.createElement("img");
+
+      img.src =
+        pageStickers[
+        Math.floor(
+          Math.random() *
+          pageStickers.length
+        )
+        ];
+
+      img.classList.add(
+        "page-sticker"
+      );
+
+      const size =
+        Math.random() * 90 + 40;
+
+      img.style.width =
+        size + "px";
+
+      img.style.left =
+        Math.random() * 100 + "%";
+
+      img.style.top =
+        Math.random() * 100 + "%";
+
+      const rotate =
+        Math.random() * 40 - 20;
+
+      img.style.transform =
+        `rotate(${rotate}deg)`;
+
+      img.style.animationDelay =
+        Math.random() * 5 + "s";
+
+      stickerBox.appendChild(img);
+
+    }
+
+    /* SCRATCH EFFECT */
+
+    const flowers = [
+      "🌸",
+      "🌷",
+      "🌺",
+      "💮",
+      "🌼",
+      "🩷"
+    ];
+
+    const canvases =
+      document.querySelectorAll(".scratch");
+
+    canvases.forEach(canvas => {
+
+      const ctx =
+        canvas.getContext("2d");
+
+      const wrap =
+        canvas.parentElement;
+
+      canvas.width =
+        wrap.offsetWidth;
+
+      canvas.height =
+        wrap.offsetHeight;
+
+      /* BG */
+
+      ctx.fillStyle =
+        "#ffe7ef";
+
+      ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      /* FLOWERS */
+
+      for (let i = 0; i < 260; i++) {
+
+        const flower =
+          flowers[
+          Math.floor(
+            Math.random() * flowers.length
+          )
+          ];
+
+        const x =
+          Math.random() * canvas.width;
+
+        const y =
+          Math.random() * canvas.height;
+
+        const size =
+          Math.random() * 26 + 20;
+
+        ctx.font =
+          `${size}px serif`;
+
+        ctx.fillText(
+          flower,
+          x,
+          y
+        );
+
+      }
+
+      /* TEXT */
+
+      ctx.fillStyle =
+        "rgba(125,95,105,.9)";
+
+      ctx.font =
+        "bold 34px Caveat";
+
+      ctx.textAlign =
+        "center";
+
+      ctx.fillText(
+        "scratch me ♡",
+        canvas.width / 2,
+        canvas.height / 2
+      );
+
+      /* SCRATCH */
+
+      let scratching = false;
+
+      function erase(x, y) {
+
+        ctx.globalCompositeOperation =
+          "destination-out";
+
+        ctx.beginPath();
+
+        ctx.arc(
+          x,
+          y,
+          34,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.fill();
+
+      }
+
+      /* MOUSE */
+
+      canvas.addEventListener(
+        "mousedown",
+        () => scratching = true
+      );
+
+      window.addEventListener(
+        "mouseup",
+        () => scratching = false
+      );
+
+      canvas.addEventListener(
+        "mousemove",
+        e => {
+
+          if (!scratching) return;
+
+          const rect =
+            canvas.getBoundingClientRect();
+
+          erase(
+            e.clientX - rect.left,
+            e.clientY - rect.top
+          );
+
+        }
+      );
+
+      /* TOUCH */
+
+      canvas.addEventListener(
+        "touchstart",
+        () => scratching = true
+      );
+
+      window.addEventListener(
+        "touchend",
+        () => scratching = false
+      );
+
+      canvas.addEventListener(
+        "touchmove",
+        e => {
+
+          e.preventDefault();
+
+          if (!scratching) return;
+
+          const rect =
+            canvas.getBoundingClientRect();
+
+          const touch =
+            e.touches[0];
+
+          erase(
+            touch.clientX - rect.left,
+            touch.clientY - rect.top
+          );
+
+        }
+      );
+
+    });
+
+  </script>
+
+</body>
+
+</html>

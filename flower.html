@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Create Flowers For Me 🌸</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Poppins:wght@300;400;500&display=swap"
+    rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: row-reverse;
+
+      background:
+        linear-gradient(135deg,
+          #fff7f4,
+          #ffe7ef,
+          #fffaf7);
+
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+      cursor: none;
+    }
+
+    /* ===== CUSTOM CURSOR ===== */
+
+    .sparkle {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparkleFade 1s linear forwards;
+      z-index: 9999;
+
+      box-shadow:
+        0 0 12px white,
+        0 0 25px pink;
+    }
+
+    @keyframes sparkleFade {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(0);
+      }
+    }
+
+    /* ===== SIDEBAR ===== */
+
+    .sidebar {
+      width: 160px;
+      min-height: 100vh;
+
+      overflow-y: auto;
+
+      padding: 20px 12px;
+
+      background: rgba(255, 255, 255, 0.35);
+
+      backdrop-filter: blur(18px);
+
+      border-left: 1px solid rgba(255, 255, 255, 0.6);
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      z-index: 5;
+    }
+
+    .stickers {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .card {
+      width: 95px;
+      height: 95px;
+
+      background: rgba(255, 255, 255, 0.75);
+
+      border-radius: 26px;
+
+      padding: 12px;
+
+      cursor: pointer;
+
+      transition: 0.35s;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .card:hover {
+      transform:
+        translateY(-6px) rotate(-2deg);
+    }
+
+    .card img {
+      width: 68px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    /* ===== MAIN ===== */
+
+    .main {
+      flex: 1;
+
+      min-height: 100vh;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      position: relative;
+
+      padding: 120px 20px 40px;
+    }
+
+    /* ===== TITLE ===== */
+
+    .title {
+      position: absolute;
+      top: 30px;
+
+      width: 100%;
+
+      padding: 0 20px;
+
+      text-align: center;
+
+      font-size: clamp(42px, 7vw, 72px);
+
+      line-height: 1;
+
+      color: #5d4a4a;
+
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .title span {
+      display: block;
+
+      font-size: clamp(14px, 2vw, 22px);
+
+      margin-top: 10px;
+
+      color: #977d7d;
+
+      font-family: 'Poppins', sans-serif;
+
+      font-weight: 300;
+    }
+
+    /* ===== CANVAS ===== */
+
+    .canvas {
+      width: min(78vw, 560px);
+      height: min(78vw, 560px);
+
+      min-width: 300px;
+      min-height: 300px;
+
+      position: relative;
+
+      overflow: hidden;
+
+      border-radius: 40px;
+
+      background:
+        rgba(255, 255, 255, 0.35);
+
+      backdrop-filter: blur(10px);
+
+      box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.08);
+
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .tape {
+      width: 110px;
+      height: 28px;
+
+      background: rgba(255, 255, 255, 0.5);
+
+      position: absolute;
+
+      top: 16px;
+      left: 50%;
+
+      transform:
+        translateX(-50%) rotate(-4deg);
+    }
+
+    /* ===== DRAG ITEMS ===== */
+
+    .draggable {
+      position: absolute;
+
+      width: 110px;
+
+      max-width: 30vw;
+
+      cursor: grab;
+
+      user-select: none;
+    }
+
+    /* ===== NOTE ===== */
+
+    .note {
+      position: absolute;
+
+      width: 160px;
+
+      min-height: 110px;
+
+      padding: 16px;
+
+      border-radius: 22px;
+
+      background: #fff9df;
+
+      color: #7c6666;
+
+      font-family: 'Cormorant Garamond', serif;
+
+      font-size: 24px;
+
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.08);
+
+      cursor: grab;
+    }
+
+    /* ===== POLAROID ===== */
+
+    .photo-frame {
+      position: absolute;
+
+      width: 160px;
+
+      background: white;
+
+      padding: 10px 10px 42px;
+
+      border-radius: 8px;
+
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.15);
+
+      cursor: grab;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 160px;
+
+      object-fit: cover;
+
+      border-radius: 6px;
+    }
+
+    .photo-text {
+      text-align: center;
+
+      margin-top: 10px;
+
+      color: #887272;
+
+      font-size: 14px;
+    }
+
+    /* ===== CONTROLS ===== */
+
+    .controls {
+      position: absolute;
+
+      left: 20px;
+      bottom: 190px;
+
+      display: flex;
+      flex-direction: column;
+
+      gap: 12px;
+
+      z-index: 10;
+    }
+
+    button {
+      border: none;
+
+      width: 54px;
+      height: 54px;
+
+      border-radius: 50%;
+
+      background: rgba(255, 255, 255, 0.92);
+
+      color: #7c6666;
+
+      font-size: 20px;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.08);
+
+      transition: 0.3s;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      backdrop-filter: blur(10px);
+    }
+
+    button:hover {
+      transform:
+        translateY(-4px) scale(1.08);
+    }
+
+    /* ===== REVEAL ===== */
+
+    .reveal {
+      position: fixed;
+
+      inset: 0;
+
+      background: rgba(255, 245, 247, 0.92);
+
+      display: none;
+
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+
+      z-index: 999;
+
+      backdrop-filter: blur(12px);
+    }
+
+    .reveal h1 {
+      font-size: clamp(42px, 8vw, 82px);
+
+      color: #694f4f;
+
+      font-family: 'Cormorant Garamond', serif;
+
+      animation: fadeUp 1s ease;
+    }
+
+    .reveal p {
+      margin-top: 10px;
+
+      color: #8f7575;
+
+      font-size: 18px;
+
+      text-align: center;
+
+      padding: 0 20px;
+
+      animation: fadeUp 1.4s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== BLOBS ===== */
+
+    .blob {
+      position: absolute;
+
+      border-radius: 50%;
+
+      filter: blur(90px);
+
+      opacity: 0.35;
+
+      z-index: 0;
+
+      animation: blobFloat 12s ease-in-out infinite;
+    }
+
+    .blob1 {
+      width: 320px;
+      height: 320px;
+
+      background: #ffd6e6;
+
+      top: -80px;
+      right: 10%;
+    }
+
+    .blob2 {
+      width: 280px;
+      height: 280px;
+
+      background: #fff0c7;
+
+      bottom: -60px;
+      left: 12%;
+
+      animation-delay: 2s;
+    }
+
+    @keyframes blobFloat {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-30px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    /* ===== TABLET ===== */
+
+    @media(max-width:1000px) {
+
+      body {
+        flex-direction: column-reverse;
+      }
+
+      .sidebar {
+        width: 100%;
+        min-height: auto;
+
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.5);
+
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+
+      .stickers {
+        flex-direction: row;
+        justify-content: flex-start;
+
+        padding-bottom: 8px;
+      }
+
+      .main {
+        padding-top: 140px;
+      }
+
+      .canvas {
+        width: min(88vw, 520px);
+        height: min(88vw, 520px);
+      }
+
+      .controls {
+        position: relative;
+
+        flex-direction: row;
+
+        left: auto;
+        bottom: auto;
+
+        margin-top: 20px;
+      }
+
+    }
+
+    /* ===== MOBILE ===== */
+
+    @media(max-width:700px) {
+
+      body {
+        cursor: default;
+      }
+
+      .canvas {
+        width: 92vw;
+        height: 92vw;
+
+        min-width: unset;
+        min-height: unset;
+
+        border-radius: 28px;
+      }
+
+      .card {
+        min-width: 82px;
+        min-height: 82px;
+      }
+
+      .card img {
+        width: 58px;
+      }
+
+      .draggable {
+        width: 90px;
+      }
+
+      .note {
+        width: 130px;
+        font-size: 18px;
+      }
+
+      .photo-frame {
+        width: 125px;
+      }
+
+      .photo-frame img {
+        height: 120px;
+      }
+
+      .controls {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      button {
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+      }
+
+    }
+
+    /* ===== SMALL MOBILE ===== */
+
+    @media(max-width:420px) {
+
+      .canvas {
+        width: 94vw;
+        height: 94vw;
+      }
+
+      .title {
+        font-size: 34px;
+      }
+
+      .title span {
+        font-size: 13px;
+      }
+
+      .draggable {
+        width: 80px;
+      }
+
+      .card {
+        min-width: 72px;
+        min-height: 72px;
+      }
+
+      .card img {
+        width: 50px;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BLOBS -->
+
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+
+  <!-- SIDEBAR -->
+
+  <div class="sidebar">
+
+    <div class="stickers">
+
+      <div class="card" onclick="addFlower('./assets/flower/f1.png')">
+        <img src="./assets/flower/f1.png">
+      </div>
+
+      <div class="card" onclick="addFlower('./assets/flower/tulip.png')">
+        <img src="./assets/flower/tulip.png">
+      </div>
+
+      <div class="card" onclick="addFlower('./assets/flower/f2.png')">
+        <img src="./assets/flower/f2.png">
+      </div>
+
+      <div class="card" onclick="addFlower('./assets/flower/f3.png')">
+        <img src="./assets/flower/f3.png">
+      </div>
+
+      <div class="card" onclick="addFlower('./assets/flower/paper.png')">
+        <img src="./assets/flower/paper.png">
+      </div>
+
+      <div class="card" onclick="addFlower('./assets/box.png')">
+        <img src="./assets/box.png">
+      </div>
+
+      <div class="card" onclick="addFlower('./assets/flower/f5.png')">
+        <img src="./assets/flower/f5.png">
+      </div>
+
+      <div class="card" onclick="addFlower('./assets/flower/f6.png')">
+        <img src="./assets/flower/f6.png">
+      </div>
+
+      <div class="card" onclick="addFlower('./assets/flower/f7.png')">
+        <img src="./assets/flower/f7.png">
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MAIN -->
+
+  <div class="main">
+
+    <div class="title">
+      Create Flowers
+      <span>for me ♡ — a tiny bouquet of love & memories</span>
+    </div>
+
+    <div class="canvas" id="canvas">
+
+      <div class="tape"></div>
+
+    </div>
+
+    <div class="controls">
+
+      <button onclick="addNote()" title="Add Love Note">
+        💌
+      </button>
+
+      <button onclick="document.getElementById('photoInput').click()" title="Add Polaroid">
+        📸
+      </button>
+
+      <button onclick="downloadBouquet()" title="Download">
+        🌷
+      </button>
+
+      <button onclick="clearCanvas()" title="Clear">
+        🧺
+      </button>
+
+    </div>
+
+    <input type="file" id="photoInput" accept="image/*" hidden>
+
+  </div>
+
+  <!-- REVEAL -->
+
+  <div class="reveal" id="reveal">
+
+    <h1>Bouquet Complete 🌸</h1>
+
+    <p>
+      made with love & soft feelings ♡
+    </p>
+
+  </div>
+
+  <script>
+
+    const canvas =
+      document.getElementById("canvas");
+
+    /* ===== FLOWERS ===== */
+
+    function addFlower(src) {
+
+      const img =
+        document.createElement("img");
+
+      img.src = src;
+
+      img.classList.add("draggable");
+
+      img.style.left = "200px";
+      img.style.top = "200px";
+
+      img.style.transform =
+        `rotate(${Math.random() * 20 - 10}deg)`;
+
+      canvas.appendChild(img);
+
+      makeDraggable(img);
+      enableResize(img);
+      enableRotate(img);
+
+    }
+
+    /* ===== NOTE ===== */
+
+    function addNote() {
+
+      const note =
+        document.createElement("div");
+
+      note.classList.add("note");
+
+      note.contentEditable = true;
+
+      note.innerHTML =
+        "write something lovely... ♡";
+
+      note.style.left = "180px";
+      note.style.top = "180px";
+
+      canvas.appendChild(note);
+
+      makeDraggable(note);
+
+    }
+
+    /* ===== PHOTO ===== */
+
+    document.getElementById("photoInput")
+      .addEventListener("change", function (e) {
+
+        const file = e.target.files[0];
+
+        if (!file) return;
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+
+          const frame =
+            document.createElement("div");
+
+          frame.classList.add("photo-frame");
+
+          frame.style.left = "170px";
+          frame.style.top = "170px";
+
+          frame.style.transform =
+            `rotate(${Math.random() * 12 - 6}deg)`;
+
+          frame.innerHTML = `
+
+            <img src="${event.target.result}">
+
+            <div class="photo-text">
+              our little memory ♡
+            </div>
+
+          `;
+
+          canvas.appendChild(frame);
+
+          makeDraggable(frame);
+
+        }
+
+        reader.readAsDataURL(file);
+
+      });
+
+    /* ===== DRAG ===== */
+
+    function makeDraggable(el) {
+
+      let isDragging = false;
+
+      let offsetX, offsetY;
+
+      el.addEventListener("mousedown", (e) => {
+
+        isDragging = true;
+
+        offsetX =
+          e.clientX - el.offsetLeft;
+
+        offsetY =
+          e.clientY - el.offsetTop;
+
+      });
+
+      document.addEventListener("mousemove", (e) => {
+
+        if (!isDragging) return;
+
+        el.style.left =
+          (e.clientX - offsetX) + "px";
+
+        el.style.top =
+          (e.clientY - offsetY) + "px";
+
+      });
+
+      document.addEventListener("mouseup", () => {
+
+        isDragging = false;
+
+      });
+
+    }
+
+    /* ===== RESIZE ===== */
+
+    function enableResize(el) {
+
+      let size = 110;
+
+      /* WHEEL */
+
+      el.addEventListener("wheel", (e) => {
+
+        e.preventDefault();
+
+        size += e.deltaY * -0.12;
+
+        size =
+          Math.min(Math.max(60, size), 320);
+
+        el.style.width =
+          size + "px";
+
+      });
+
+      /* DOUBLE CLICK */
+
+      el.addEventListener("dblclick", () => {
+
+        size += 20;
+
+        if (size > 320) {
+          size = 110;
+        }
+
+        el.style.width =
+          size + "px";
+
+      });
+
+      /* RIGHT CLICK */
+
+      el.addEventListener("contextmenu", (e) => {
+
+        e.preventDefault();
+
+        size += 20;
+
+        el.style.width =
+          size + "px";
+
+      });
+
+      /* SHIFT CLICK */
+
+      el.addEventListener("click", (e) => {
+
+        if (e.shiftKey) {
+
+          size -= 20;
+
+          if (size < 60) {
+            size = 60;
+          }
+
+          el.style.width =
+            size + "px";
+
+        }
+
+      });
+
+    }
+
+    /* ===== ROTATE ===== */
+
+    function enableRotate(el) {
+
+      let rotating = false;
+
+      let startAngle = 0;
+
+      el.addEventListener("mousedown", (e) => {
+
+        if (!e.altKey) return;
+
+        e.preventDefault();
+
+        rotating = true;
+
+        const rect =
+          el.getBoundingClientRect();
+
+        const centerX =
+          rect.left + rect.width / 2;
+
+        const centerY =
+          rect.top + rect.height / 2;
+
+        startAngle =
+          Math.atan2(
+            e.clientY - centerY,
+            e.clientX - centerX
+          ) * (180 / Math.PI);
+
+      });
+
+      document.addEventListener("mousemove", (e) => {
+
+        if (!rotating) return;
+
+        const rect =
+          el.getBoundingClientRect();
+
+        const centerX =
+          rect.left + rect.width / 2;
+
+        const centerY =
+          rect.top + rect.height / 2;
+
+        const angle =
+          Math.atan2(
+            e.clientY - centerY,
+            e.clientX - centerX
+          ) * (180 / Math.PI);
+
+        const rotate =
+          angle - startAngle;
+
+        el.style.transform =
+          `rotate(${rotate}deg)`;
+
+      });
+
+      document.addEventListener("mouseup", () => {
+
+        rotating = false;
+
+      });
+
+    }
+
+    /* ===== DOWNLOAD ===== */
+
+    function downloadBouquet() {
+
+      const reveal =
+        document.getElementById("reveal");
+
+      reveal.style.display = "flex";
+
+      setTimeout(() => {
+
+        html2canvas(canvas).then(c => {
+
+          const link =
+            document.createElement("a");
+
+          link.download =
+            "dreamy-bouquet.png";
+
+          link.href =
+            c.toDataURL();
+
+          link.click();
+
+          reveal.style.display = "none";
+
+        });
+
+      }, 1400);
+
+    }
+
+    /* ===== CLEAR ===== */
+
+    function clearCanvas() {
+
+      const items =
+        canvas.querySelectorAll(
+          '.draggable, .note, .photo-frame'
+        );
+
+      items.forEach(item => item.remove());
+
+    }
+
+    /* ===== SPARKLES ===== */
+
+    if (window.innerWidth > 700) {
+
+      document.addEventListener("mousemove", (e) => {
+
+        const sparkle =
+          document.createElement("div");
+
+        sparkle.classList.add("sparkle");
+
+        sparkle.style.left =
+          e.clientX + "px";
+
+        sparkle.style.top =
+          e.clientY + "px";
+
+        sparkle.style.background =
+          ["#ffffff", "#ffd7e6", "#fff4b5"][
+          Math.floor(Math.random() * 3)
+          ];
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => {
+
+          sparkle.remove();
+
+        }, 1000);
+
+      });
+
+    }
+
+  </script>
+
+</body>
+
+</html>

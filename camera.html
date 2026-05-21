@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instax Camera - Fixed Bottom Center</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f13334;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .app-viewport {
+      width: 100%;
+      height: 100%;
+      max-width: 1200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 10vh;
+      position: relative;
+    }
+
+    .headline-text {
+      font-weight: 500;
+      color: #ffffff;
+      font-size: 2.3rem;
+      line-height: 1.4;
+      text-align: center;
+      max-width: 650px;
+      z-index: 10;
+      transition: all 0.75s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* Bottom Navigation Area */
+    .navigation-deck {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+    }
+
+    .shutter-btn,
+    .next-btn {
+      background-color: #ffde59;
+      color: #513839;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 14px 45px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .next-btn {
+      display: none;
+      background-color: #ffffff;
+    }
+
+    /* Hidden by default */
+    .next-btn:hover {
+      background-color: #f0f0f0;
+      transform: scale(1.05);
+    }
+
+    /* Camera & Animation styles remain the same */
+    .camera-workspace {
+      position: absolute;
+      bottom: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 330px;
+      height: 330px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      transition: all 0.75s cubic-bezier(0.25, 1, 0.5, 1);
+      z-index: 5;
+    }
+
+    .layout-master.is-captured .headline-text {
+      text-align: left;
+      transform: translate(-280px, 20vh);
+      max-width: 350px;
+    }
+
+    .layout-master.is-captured .camera-workspace {
+      transform: translateX(-10%) translateY(0);
+    }
+
+    .polaroid-link-anchor {
+      position: absolute;
+      top: 60px;
+      width: 220px;
+      background-color: #ffffff;
+      padding: 12px 12px 35px 12px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+      border-radius: 2px;
+      z-index: 4;
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.4s ease;
+      transform: translateY(150px) scale(0.9);
+    }
+
+    .photo-crop {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      background-color: #eaeaea;
+    }
+
+    .photo-crop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .layout-master.is-captured .polaroid-link-anchor {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(-210px) rotate(-3deg);
+    }
+
+    .camera-hardware-image {
+      width: 100%;
+      z-index: 6;
+      pointer-events: none;
+    }
+    
+  </style>
+</head>
+
+<body>
+
+  <div class="layout-master" id="layoutFlowEngine">
+    <div class="app-viewport">
+      <h1 class="headline-text" id="interactiveMessage"></h1>
+
+      <div class="camera-workspace">
+        <div class="polaroid-link-anchor" id="polaroidPrintLink">
+          <div class="photo-crop"><img src="./assets/couple3.png" alt="Couple"></div>
+        </div>
+        <img src="./assets/camera.png" class="camera-hardware-image" alt="Camera">
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Deck -->
+    <div class="navigation-deck">
+      <button class="shutter-btn" id="shutterActionBtn" onclick="runLayoutTransition()">Take Picture 📸</button>
+      <button class="next-btn" id="nextBtn" onclick="window.location.href='gift.html'">Next →</button>
+    </div>
+  </div>
+
+  <script>
+    function runLayoutTransition() {
+      const layoutFlowEngine = document.getElementById('layoutFlowEngine');
+      const interactiveMessage = document.getElementById('interactiveMessage');
+      const shutterActionBtn = document.getElementById('shutterActionBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const polaroidPrintLink = document.getElementById('polaroidPrintLink');
+
+      layoutFlowEngine.classList.add('is-captured');
+      interactiveMessage.innerHTML = "who is this<br>beautiful";
+
+      shutterActionBtn.style.display = 'none'; // Hide shutter
+
+      setTimeout(() => {
+        nextBtn.style.display = 'block'; // Show "Next" button in the same spot
+      }, 1200);
+    }
+  </script>
+</body>
+
+</html>

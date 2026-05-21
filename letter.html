@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <style>
+    body {
+      background-color: lightpink;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: sans-serif;
+      padding-top: 2px;
+    }
+
+    /* Back Button Style */
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 10px 20px;
+      background-color: white;
+      border: 2px solid #ff85a2;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #ff85a2;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 100;
+    }
+
+    .back-btn:hover {
+      background-color: #ff85a2;
+      color: white;
+    }
+
+    .letter-wrapper {
+      position: relative;
+      transform: rotate(1deg);
+    }
+
+    .letter-image {
+      width: 650px;
+      display: block;
+    }
+
+    /* 1. Teddy - Top Right */
+    .sticker-teddy {
+      position: absolute;
+      width: 200px;
+      top: -30px;
+      right: -50px;
+    }
+
+    /* 2. Flower - Bottom Left */
+    .sticker-flower {
+      position: absolute;
+      width: 190px;
+      bottom: -30px;
+      left: -40px;
+      transform: rotate(-30deg);
+    }
+
+    /* 3. I Love You - Bottom Right */
+    .sticker-love {
+      position: absolute;
+      width: 190px;
+      bottom: -40px;
+      right: -80px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="gift.html" class="back-btn">← Back</a>
+
+  <div class="letter-wrapper">
+    <img src="./assets/letter2.jpg" class="letter-image" alt="Letter">
+
+    <img src="./assets/teddy.png" class="sticker-teddy" alt="Teddy">
+
+    <img src="./assets/flower.png" class="sticker-flower" alt="Flower">
+
+    <img src="./assets/love.png" class="sticker-love" alt="I Love You">
+  </div>
+
+</body>
+
+</html>
