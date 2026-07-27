@@ -811,42 +811,67 @@
 
       let offsetX, offsetY;
 
-      el.addEventListener("mousedown", (e) => {
+      function dragStart(e) {
+        // Prevent drag if it's a multi-touch gesture
+        if (e.touches && e.touches.length > 1) {
+          isDragging = false;
+          return;
+        }
 
         isDragging = true;
 
-        offsetX =
-          e.clientX - el.offsetLeft;
+        const clientX = e.clientX || e.touches[0].clientX;
+        const clientY = e.clientY || e.touches[0].clientY;
 
-        offsetY =
-          e.clientY - el.offsetTop;
+        offsetX = clientX - el.offsetLeft;
+        offsetY = clientY - el.offsetTop;
 
-      });
+        // Bring the dragged element to the front
+        el.style.zIndex = 100;
+      }
 
-      // Touch gestures ko drag se alag handle karna
-      el.addEventListener("touchstart", (e) => {
-        if (e.touches.length > 1) {
-          isDragging = false; // Do ungliyon par drag mat karo
-        }
-      });
-      document.addEventListener("mousemove", (e) => {
-
+      function dragMove(e) {
         if (!isDragging) return;
+        e.preventDefault(); // Prevent page scrolling on mobile
 
-        el.style.left =
-          (e.clientX - offsetX) + "px";
+        const clientX = e.clientX || e.touches[0].clientX;
+        const clientY = e.clientY || e.touches[0].clientY;
 
-        el.style.top =
-          (e.clientY - offsetY) + "px";
+        let newLeft = clientX - offsetX;
+        let newTop = clientY - offsetY;
 
-      });
+        // Boundary checks to keep element inside the canvas
+        const canvasRect = canvas.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
 
-      document.addEventListener("mouseup", () => {
+        // Adjust for items being positioned relative to the canvas, not the viewport
+        newLeft = clientX - canvasRect.left - (clientX - elRect.left);
+        newTop = clientY - canvasRect.top - (clientY - elRect.top);
 
+        // Constrain boundaries
+        newLeft = Math.max(0, newLeft);
+        newTop = Math.max(0, newTop);
+        newLeft = Math.min(canvas.clientWidth - el.clientWidth, newLeft);
+        newTop = Math.min(canvas.clientHeight - el.clientHeight, newTop);
+
+        el.style.left = newLeft + "px";
+        el.style.top = newTop + "px";
+      }
+
+      function dragEnd() {
         isDragging = false;
+        el.style.zIndex = 'auto'; // Reset z-index
+      }
 
-      });
+      // Mouse Events
+      el.addEventListener("mousedown", dragStart);
+      document.addEventListener("mousemove", dragMove);
+      document.addEventListener("mouseup", dragEnd);
 
+      // Touch Events
+      el.addEventListener("touchstart", dragStart);
+      document.addEventListener("touchmove", dragMove, { passive: false }); // passive:false to allow preventDefault
+      document.addEventListener("touchend", dragEnd);
     }
 
     /* ===== RESIZE ===== */
