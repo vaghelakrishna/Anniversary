@@ -281,6 +281,42 @@
 
       cursor: pointer;
     }
+
+    /* ===== MOBILE RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      body {
+        overflow-y: auto;
+        padding: 60px 20px;
+      }
+
+      .title {
+        font-size: 38px;
+        padding-top: 0;
+      }
+
+      .gifts {
+        flex-direction: column;
+        gap: 50px;
+      }
+
+      .item img {
+        width: 320px;
+      }
+
+      .modal-content {
+        width: 90%;
+        padding: 30px 20px;
+      }
+
+      .modal-content h2 {
+        font-size: 32px;
+      }
+
+      .memory-gallery img {
+        width: 120px;
+        height: 160px;
+      }
+    }
   </style>
 </head>
 
